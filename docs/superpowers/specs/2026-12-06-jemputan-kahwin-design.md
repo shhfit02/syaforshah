@@ -140,3 +140,12 @@ Diluluskan oleh pengguna.
 - Pautan hanya dipaparkan jika ia bermula dengan `http://` atau `https://`.
 - Hadiah contoh disediakan dalam `supabase/contoh-hadiah.sql` (pilihan, hanya dimasukkan jika jadual kosong).
 - Susunan halaman: … RSVP, Ucapan, Salam kaut, Senarai hadiah, Hubungi, Warkah.
+
+## Kemas kini (6 Dis 2026): data daripada kad jemputan fizikal
+- Penjemput: **Sae'nap binti Songkono (Lin Ajis)**, balu Allahyarham Abdul Ajis bin Jasman, & **Mohamad Shah Iqbal bin Abdul Ajis**. Bapa pengantin perempuan telah meninggal dunia, jadi semua sebutan "Abdul Ajis" sebagai penjemput atau kenalan dibuang.
+- Tarikh Hijrah: 16 Rejab 1448H.
+- Masa: 2:00 petang – selesai.
+- Alamat: Tiang Lampu 11, No 4, Kampung Parit Haji Salleh, 82100 Ayer Baloi, Pontian, Johor.
+- Aturcara: jamuan makan bermula 2:00 ptg, ketibaan pengantin 3:00 ptg.
+- Hubungi: Lin Ajis 019 799 9201, Iqbal 013 705 2952, Ayunie 019 520 3143.
+- Keputusan pembina: `data-majlis-tamat` dikekalkan 18:00 untuk acara "Simpan dalam kalendar" sahaja, kerana kad menyatakan "selesai". Iqbal dilabel "Keluarga pengantin perempuan" kerana hubungannya (abang atau adik) tidak dinyatakan.

@@ -332,6 +332,10 @@ a { color: var(--maroon); }
 .penjemput span, .dengan { font-family: var(--skrip); font-weight: 400; color: var(--emas-gelap); }
 .penjemput span { font-size: 1.6rem; }
 .jemputan em { color: var(--maroon); }
+.penjemput small { display: block; margin-top: 4px; font-size: .95rem; font-weight: 400; font-style: italic; line-height: 1.4; color: var(--maroon-lembut); }
+.penjemput-dan { font-family: var(--skrip); font-size: 1.8rem; line-height: 1; color: var(--emas-gelap); margin: -4px 0 !important; }
+.hero-hijri { font-style: italic; color: var(--maroon-lembut); margin-top: 2px; }
+.butiran dd small { display: block; font-size: .95rem; font-weight: 400; font-style: italic; color: var(--maroon-lembut); }
 .nama-penuh {
   font-family: var(--skrip);
   font-size: 2.5rem;
