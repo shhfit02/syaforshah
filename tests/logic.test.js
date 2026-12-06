@@ -1,0 +1,71 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle } = require('../logic.js');
+
+const MAJLIS = Date.parse('2027-01-01T14:00:00+08:00');
+
+test('kiraBaki: pecahkan baki masa kepada hari, jam, minit, saat', () => {
+  const kini = Date.parse('2026-12-31T12:59:59+08:00');
+  assert.deepEqual(kiraBaki(MAJLIS, kini), { hari: 1, jam: 1, minit: 0, saat: 1, tamat: false });
+});
+
+test('kiraBaki: selepas waktu majlis, semua sifar dan tamat', () => {
+  assert.deepEqual(kiraBaki(MAJLIS, MAJLIS + 1000), { hari: 0, jam: 0, minit: 0, saat: 0, tamat: true });
+});
+
+test('binaKalendar: Januari 2027 bermula Jumaat (minggu bermula Isnin)', () => {
+  const sel = binaKalendar(2027, 0);
+  assert.deepEqual(sel.slice(0, 5), [null, null, null, null, 1]);
+  assert.equal(sel.length, 35);
+  assert.equal(sel[34], 31);
+});
+
+test('sahkanRsvp: buang ruang dan tukar bilangan kepada nombor', () => {
+  assert.deepEqual(
+    sahkanRsvp({ nama: '  Ali  ', hadir: true, bilangan: '3', ucapan: '  Tahniah  ' }),
+    { ok: true, data: { nama: 'Ali', hadir: true, bilangan: 3, ucapan: 'Tahniah' } }
+  );
+});
+
+test('sahkanRsvp: tidak hadir => bilangan 0, ucapan kosong => null', () => {
+  assert.deepEqual(
+    sahkanRsvp({ nama: 'Ali', hadir: false, bilangan: 5, ucapan: '' }),
+    { ok: true, data: { nama: 'Ali', hadir: false, bilangan: 0, ucapan: null } }
+  );
+});
+
+test('sahkanRsvp: nama kosong ditolak', () => {
+  const r = sahkanRsvp({ nama: '   ', hadir: true, bilangan: 1, ucapan: '' });
+  assert.equal(r.ok, false);
+  assert.match(r.ralat, /nama/i);
+});
+
+test('sahkanRsvp: nama melebihi 80 aksara ditolak', () => {
+  assert.equal(sahkanRsvp({ nama: 'a'.repeat(81), hadir: true, bilangan: 1, ucapan: '' }).ok, false);
+});
+
+test('sahkanRsvp: bilangan di luar 1–10 ditolak bila hadir', () => {
+  assert.equal(sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 0, ucapan: '' }).ok, false);
+  assert.equal(sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 11, ucapan: '' }).ok, false);
+});
+
+test('sahkanRsvp: ucapan melebihi 500 aksara ditolak', () => {
+  assert.equal(sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 1, ucapan: 'a'.repeat(501) }).ok, false);
+});
+
+test('sahkanRsvp: hadir mesti dipilih (boolean)', () => {
+  assert.equal(sahkanRsvp({ nama: 'Ali', hadir: undefined, bilangan: 1, ucapan: '' }).ok, false);
+});
+
+test('pautanKalendarGoogle: tarikh dalam UTC dan teks dikod', () => {
+  const url = pautanKalendarGoogle({
+    tajuk: 'Walimatul Urus Shah & Syaf',
+    mulaIso: '2027-01-01T14:00:00+08:00',
+    tamatIso: '2027-01-01T18:00:00+08:00',
+    lokasi: 'X',
+    butiran: 'Y',
+  });
+  assert.ok(url.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE'));
+  assert.ok(url.includes('dates=20270101T060000Z%2F20270101T100000Z'), url);
+  assert.ok(url.includes('text=Walimatul%20Urus%20Shah%20%26%20Syaf'), url);
+});

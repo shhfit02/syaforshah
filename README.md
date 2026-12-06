@@ -1,0 +1,61 @@
+# Jemputan Kahwin Shah & Syaf
+
+Kad jemputan perkahwinan online bertema maroon & cream. Ia ialah laman statik biasa (HTML, CSS dan JavaScript) tanpa sebarang pemasangan. Anda boleh buka `index.html` terus dalam pelayar untuk melihatnya.
+
+## 1. Tukar maklumat contoh
+
+Cari perkataan **`TUKAR`** dalam `index.html` dan `config.js`. Setiap tempat bertanda itu ialah maklumat contoh:
+
+| Apa | Di mana |
+|---|---|
+| Nama penuh ibu bapa yang menjemput | `index.html` → bahagian *Jemputan* |
+| Waktu tamat majlis | *Jemputan* → *Masa*, dan `data-majlis-tamat` pada `<body>` |
+| Tempat / alamat / peta | *Jemputan*, *Lokasi* (alamat, `iframe` peta, butang Google Maps & Waze), `og:description` |
+| Aturcara | *Aturcara majlis* |
+| Warna pakaian | *Panduan pakaian* |
+| Tarikh akhir RSVP | *Sahkan kehadiran* |
+| Nama & nombor telefon | *Hubungi kami*. Guna format `60123456789` dalam pautan `wa.me` dan `tel:+60…` |
+
+Kalau anda tukar **tarikh atau masa mula majlis**, ubah `data-majlis-mula` pada `<body>`. Kiraan detik, kalendar dan pautan "Simpan dalam kalendar" semuanya ikut nilai ini. Kalendar dilukis untuk Januari 2027 dalam `script.js` (`binaKalendar(2027, 0)`).
+
+## 2. Lagu & gambar (pilihan)
+
+- **Lagu:** letak fail di `audio/lagu.m4a`. Lagu mula dimainkan bila tetamu menekan cop sampul. Kalau fail tiada, butang muzik tidak dipaparkan.
+- **Gambar pengantin:** letak `images/gambar_shah.png` dan `images/gambar_syaf.png`, sebaik-baiknya berbentuk segi empat sama. Kalau tiada, monogram "S" dipaparkan.
+
+## 3. Sambung Supabase (untuk RSVP & ucapan)
+
+1. Cipta projek di <https://supabase.com/dashboard>.
+2. Buka **SQL Editor**, tampal seluruh kandungan `supabase/schema.sql` dan tekan **Run**.
+3. Buka **Project Settings → API Keys**, kemudian salin **Project URL** dan **publishable key** (`sb_publishable_…`) ke `config.js`:
+   ```js
+   window.SUPABASE_CONFIG = {
+     url: 'https://xxxx.supabase.co',
+     key: 'sb_publishable_xxxx',
+   };
+   ```
+   ⚠️ **Jangan** guna `service_role` atau secret key. Kunci tersebut memberi akses penuh kepada pangkalan data anda.
+4. Buka semula halaman. Borang RSVP sepatutnya sudah aktif.
+
+**Melihat senarai RSVP:** Dashboard → **Table Editor** → jadual `rsvp`. Anda boleh eksport ke CSV dari situ.
+
+**Jumlah tetamu yang hadir:** jalankan arahan ini dalam SQL Editor:
+```sql
+select count(*) as keluarga, sum(bilangan) as orang from rsvp where hadir;
+```
+
+**Keselamatan:** orang awam hanya boleh *menghantar* RSVP dan *membaca* nama serta ucapan yang mempunyai ucapan. Mereka tidak boleh melihat siapa yang hadir, bilangan orang, atau mengubah dan memadam apa-apa.
+
+**Memadam ucapan yang tidak sesuai:** padam baris tersebut di Table Editor.
+
+## 4. Hos (Netlify)
+
+1. Pergi ke <https://app.netlify.com/drop>.
+2. Seret **seluruh folder** projek ini ke situ.
+3. Kongsi pautan yang diberi. Anda boleh menukar nama laman di *Site settings*.
+
+## Ujian
+
+```bash
+node --test tests/*.test.js
+```
