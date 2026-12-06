@@ -128,6 +128,13 @@ test('pilihIkon: kata kunci lain & huruf besar/kecil', () => {
   assert.equal(pilihIkon('Rice cooker'), 'periuk');
 });
 
+test('pilihIkon: microwave / ketuhar', () => {
+  assert.equal(pilihIkon('Microwave'), 'microwave');
+  assert.equal(pilihIkon('Ketuhar gelombang mikro'), 'microwave');
+  assert.equal(pilihIkon('Microwave oven Panasonic 25L'), 'microwave');
+  assert.equal(pilihIkon('Set cadar saiz queen'), 'katil');
+});
+
 test('pilihIkon: tiada padanan => kotak hadiah (kata kunci mesti perkataan penuh)', () => {
   assert.equal(pilihIkon('Jam dinding'), 'hadiah');
   assert.equal(pilihIkon('Environment kit'), 'hadiah'); // "iron" dalam "Environment" tidak dikira

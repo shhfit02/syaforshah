@@ -93,6 +93,7 @@
   var KATA_IKON = [
     ['periuk', ['periuk', 'rice cooker', 'nasi']],
     ['airfryer', ['air fryer', 'airfryer', 'penggoreng']],
+    ['microwave', ['microwave', 'ketuhar', 'oven', 'gelombang mikro']],
     ['katil', ['cadar', 'katil', 'bantal', 'selimut', 'comforter', 'tilam']],
     ['pinggan', ['pinggan', 'mangkuk', 'cawan', 'dinnerware']],
     ['blender', ['blender', 'pembancuh', 'pengisar']],
