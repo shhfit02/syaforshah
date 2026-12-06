@@ -23,7 +23,7 @@ Kalau anda tukar **tarikh atau masa mula majlis**, ubah `data-majlis-mula` pada 
 
 - **Lagu:** fail di `audio/lagu.mp3` (kini: Dayang Nurfaizah – Nak Dara Rindu). Ganti fail ini untuk tukar lagu. Lagu mula dimainkan bila tetamu menekan cop sampul. Kalau fail tiada, butang muzik tidak dipaparkan.
 - **QR salam kaut:** letak gambar QR DuitNow anda di `images/qr-duitnow.png`. Kalau tiada, hanya butiran akaun dipaparkan.
-- **Gambar pengantin:** letak `images/gambar_shah.png` dan `images/gambar_syaf.png`, sebaik-baiknya berbentuk segi empat sama. Kalau tiada, monogram "S" dipaparkan.
+- **Gambar pengantin:** `images/gambar_shah.webp` dan `images/gambar_syaf.webp` (ilustrasi daripada jemputan tunang, dipotong segi empat 600×600). Untuk tukar, ganti fail tersebut dengan gambar segi empat sama. Kalau tiada, monogram "S" dipaparkan.
 
 ## 3. Sambung Supabase (untuk RSVP & ucapan)
 
