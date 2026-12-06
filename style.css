@@ -641,31 +641,31 @@ a { color: var(--maroon); }
 
 /* ---------- Latar: tekstur kertas & tompok cat air ---------- */
 :root {
-  --merah-jambu-pudar: #F5E3DE;
+  --cream-selang: #F3E9DA;
   --tekstur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .12 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .skrol { background: var(--tekstur), var(--kertas); }
 .hero {
   background:
     var(--tekstur),
-    radial-gradient(ellipse 70% 45% at 50% 48%, rgba(236, 196, 190, .55), transparent 70%),
-    radial-gradient(circle at 100% 0%, rgba(142, 59, 74, .12), transparent 42%),
+    radial-gradient(ellipse 70% 45% at 50% 48%, rgba(232, 214, 186, .45), transparent 70%),
+    radial-gradient(circle at 100% 0%, rgba(197, 162, 122, .18), transparent 42%),
     radial-gradient(circle at 0% 100%, rgba(156, 175, 137, .16), transparent 45%),
     var(--kertas);
 }
 section.bahagian {
   background:
     var(--tekstur),
-    radial-gradient(circle at 0% 0%, rgba(142, 59, 74, .08), transparent 38%),
+    radial-gradient(circle at 0% 0%, rgba(197, 162, 122, .12), transparent 38%),
     radial-gradient(circle at 100% 100%, rgba(197, 162, 122, .16), transparent 42%),
     var(--kertas);
 }
 section.bahagian:nth-of-type(even) {
   background:
     var(--tekstur),
-    radial-gradient(circle at 100% 0%, rgba(142, 59, 74, .10), transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(156, 175, 137, .16), transparent 44%),
-    var(--merah-jambu-pudar);
+    radial-gradient(circle at 100% 0%, rgba(197, 162, 122, .16), transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(156, 175, 137, .14), transparent 44%),
+    var(--cream-selang);
 }
 .kaki { background: var(--tekstur), var(--kertas); }
 
