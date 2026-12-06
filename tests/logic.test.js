@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle, sahkanTuntutan, pautanSelamat } = require('../logic.js');
+const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle, sahkanTuntutan, pautanSelamat, pilihIkon } = require('../logic.js');
 
 const MAJLIS = Date.parse('2027-01-01T14:00:00+08:00');
 
@@ -88,4 +88,30 @@ test('pautanSelamat: hanya http/https diterima', () => {
   assert.equal(pautanSelamat('shopee.com.my'), null);
   assert.equal(pautanSelamat(''), null);
   assert.equal(pautanSelamat(null), null);
+});
+
+test('pilihIkon: padankan hadiah contoh dengan ikon', () => {
+  assert.equal(pilihIkon('Periuk nasi elektrik'), 'periuk');
+  assert.equal(pilihIkon('Set cadar saiz king'), 'katil');
+  assert.equal(pilihIkon('Set pinggan mangkuk'), 'pinggan');
+  assert.equal(pilihIkon('Pembancuh (blender)'), 'blender');
+  assert.equal(pilihIkon('Seterika wap'), 'seterika');
+  assert.equal(pilihIkon('Set tuala mandi'), 'tuala');
+});
+
+test('pilihIkon: kata kunci lain & huruf besar/kecil', () => {
+  assert.equal(pilihIkon('AIR FRYER Philips'), 'airfryer');
+  assert.equal(pilihIkon('Kipas berdiri'), 'kipas');
+  assert.equal(pilihIkon('Cerek elektrik'), 'cerek');
+  assert.equal(pilihIkon('Steam iron'), 'seterika');
+  assert.equal(pilihIkon('Vacuum cleaner'), 'vakum');
+  assert.equal(pilihIkon('Rice cooker'), 'periuk');
+});
+
+test('pilihIkon: tiada padanan => kotak hadiah (kata kunci mesti perkataan penuh)', () => {
+  assert.equal(pilihIkon('Jam dinding'), 'hadiah');
+  assert.equal(pilihIkon('Environment kit'), 'hadiah'); // "iron" dalam "Environment" tidak dikira
+  assert.equal(pilihIkon('Jagung bakar'), 'hadiah');    // "jag" dalam "Jagung" tidak dikira
+  assert.equal(pilihIkon(''), 'hadiah');
+  assert.equal(pilihIkon(null), 'hadiah');
 });

@@ -599,6 +599,11 @@ a { color: var(--maroon); }
   border-radius: 12px;
   background: rgba(255, 255, 255, .45);
 }
+.hadiah-kad { grid-template-columns: 56px 1fr; column-gap: 14px; }
+.hadiah-kad > * { grid-column: 2; }
+.hadiah-kad > .hadiah-ikon { grid-column: 1; grid-row: 1 / span 2; width: 56px; height: 56px; stroke-width: 2; }
+.hadiah-kad > .hadiah-borang, .hadiah-kad > .hadiah-mesej { grid-column: 1 / -1; }
+.hadiah-kad.ditanda .hadiah-ikon { opacity: .45; }
 .hadiah-kad h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .hadiah-kad p { font-size: .98rem; line-height: 1.4; color: var(--maroon-lembut); overflow-wrap: anywhere; }
 .hadiah-pautan { font-size: .95rem; font-style: italic; }

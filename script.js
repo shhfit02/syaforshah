@@ -358,6 +358,14 @@
     statusHadiah.textContent = senarai.length ? '' : 'Senarai hadiah akan dikemas kini tidak lama lagi.';
     senarai.forEach(function (h) {
       var li = el('li', 'hadiah-kad');
+      var ns = 'http://www.w3.org/2000/svg';
+      var ikon = document.createElementNS(ns, 'svg');
+      ikon.setAttribute('class', 'lakaran hadiah-ikon');
+      ikon.setAttribute('aria-hidden', 'true');
+      var guna = document.createElementNS(ns, 'use');
+      guna.setAttribute('href', '#ikon-' + J.pilihIkon(h.nama));
+      ikon.appendChild(guna);
+      li.appendChild(ikon);
       var info = el('div', 'hadiah-info');
       info.appendChild(el('h3', null, h.nama));
       if (h.keterangan) info.appendChild(el('p', null, h.keterangan));

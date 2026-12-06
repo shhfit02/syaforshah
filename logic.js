@@ -79,7 +79,33 @@
     }
   }
 
+  // Ikon lakaran untuk senarai hadiah: [nama ikon, kata kunci (perkataan penuh)]. Padanan pertama menang.
+  var KATA_IKON = [
+    ['periuk', ['periuk', 'rice cooker', 'nasi']],
+    ['airfryer', ['air fryer', 'airfryer', 'penggoreng']],
+    ['katil', ['cadar', 'katil', 'bantal', 'selimut', 'comforter', 'tilam']],
+    ['pinggan', ['pinggan', 'mangkuk', 'cawan', 'dinnerware']],
+    ['blender', ['blender', 'pembancuh', 'pengisar']],
+    ['seterika', ['seterika', 'iron', 'gosok']],
+    ['tuala', ['tuala', 'towel']],
+    ['kipas', ['kipas', 'fan']],
+    ['cerek', ['cerek', 'kettle', 'jag']],
+    ['vakum', ['vakum', 'vacuum', 'hampagas']],
+  ];
+
+  function pilihIkon(nama) {
+    var teks = String(nama == null ? '' : nama).toLowerCase();
+    for (var i = 0; i < KATA_IKON.length; i++) {
+      var kata = KATA_IKON[i][1];
+      for (var j = 0; j < kata.length; j++) {
+        if (new RegExp('(^|[^a-z])' + kata[j] + '([^a-z]|$)').test(teks)) return KATA_IKON[i][0];
+      }
+    }
+    return 'hadiah';
+  }
+
   var api = {
+    pilihIkon: pilihIkon,
     kiraBaki: kiraBaki, binaKalendar: binaKalendar, sahkanRsvp: sahkanRsvp,
     pautanKalendarGoogle: pautanKalendarGoogle, sahkanTuntutan: sahkanTuntutan, pautanSelamat: pautanSelamat,
   };
