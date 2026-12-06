@@ -68,6 +68,14 @@ test('emel tetamu: warkah, doa dan tandatangan', () => {
   }
 });
 
+test('emel tetamu: gambar pasangan di antara "Dengan penuh kasih" dan tandatangan', () => {
+  const { html } = E.binaEmelTetamu(HADIR, PAUTAN);
+  const penutup = html.indexOf('Dengan penuh kasih');
+  const gambar = html.indexOf('<img src="https://jemputan.contoh.com/images/emel-pasangan.jpg" width="220" height="100" alt="Shah &amp; Syaf"');
+  const tandatangan = html.lastIndexOf('Shah &amp; Syaf</td>');
+  assert.ok(penutup > 0 && gambar > penutup && tandatangan > gambar, JSON.stringify({ penutup, gambar, tandatangan }));
+});
+
 test('emel tetamu: warkah ikut kehadiran', () => {
   const hadir = E.binaEmelTetamu(HADIR, PAUTAN).teks;
   const tidak = E.binaEmelTetamu(TIDAK, PAUTAN).teks;

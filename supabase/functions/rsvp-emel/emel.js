@@ -143,13 +143,21 @@ function butang(teks, href, utama) {
   return '<a href="' + esc(href) + '" target="_blank" style="display:inline-block;margin:4px;padding:11px 18px;border:1px solid ' + W.maroon + ';border-radius:999px;background:' + latar + ';color:' + warna + ';font-family:' + SERIF + ';font-size:15px;text-decoration:none;">' + esc(teks) + '</a>';
 }
 
-function blokWarkah(nama, hadir) {
+function gambarPasangan(pautanJemputan) {
+  if (!pautanJemputan) return '';
+  return '<tr><td align="center" style="padding:12px 32px 2px;">' +
+    '<img src="' + esc(pautanJemputan.replace(/\/$/, '') + '/images/emel-pasangan.jpg') + '" width="220" height="100" alt="Shah &amp; Syaf" style="display:block;margin:0 auto;width:220px;max-width:100%;height:auto;border:0;">' +
+    '</td></tr>';
+}
+
+function blokWarkah(nama, hadir, pautanJemputan) {
   return tajukKecil('Warkah penghargaan') +
     perenggan('<em>Buat ' + esc(nama) + ' yang kami kasihi,</em>', 'padding-top:10px;color:' + W.maroon + ';') +
     (hadir ? WARKAH.hadir : WARKAH.tidakHadir).map((p) => perenggan(esc(p), 'padding-top:8px;')).join('') +
     '<tr><td align="center" dir="rtl" lang="ar" style="padding:16px 32px 4px;font-size:22px;line-height:1.8;color:' + W.maroon + ';font-family:\'Amiri\',\'Traditional Arabic\',serif;">' + esc(WARKAH.doa) + '</td></tr>' +
     perenggan('<em>' + esc(WARKAH.maksud) + '</em>', 'text-align:center;font-size:15px;color:' + W.maroonLembut + ';') +
     '<tr><td align="center" style="padding:18px 32px 0;font-size:15px;font-style:italic;color:' + W.maroonLembut + ';">' + esc(WARKAH.penutup) + '</td></tr>' +
+    gambarPasangan(pautanJemputan) +
     '<tr><td align="center" style="padding:2px 32px 4px;font-size:28px;font-style:italic;color:' + W.maroon + ';">' + esc(WARKAH.tandatangan) + '</td></tr>';
 }
 
@@ -194,7 +202,7 @@ export function binaEmelTetamu(r, pautanJemputan) {
       '<tr><td style="padding:6px 32px;"><div style="border-left:3px solid ' + W.emas + ';padding:8px 14px;font-size:16px;font-style:italic;line-height:1.6;color:' + W.maroonGelap + ';white-space:pre-line;">' + esc(r.ucapan) + '</div></td></tr>';
   }
 
-  isi += blokWarkah(nama, hadir);
+  isi += blokWarkah(nama, hadir, pautanJemputan);
 
   if (pautanJemputan) {
     isi += '<tr><td align="center" style="padding:18px 24px 0;">' + butang('Buka kad jemputan', pautanJemputan, false) + '</td></tr>';
