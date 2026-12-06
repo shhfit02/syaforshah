@@ -34,13 +34,25 @@ test('emel tetamu hadir: butang Waze, Google Maps dan kalendar', () => {
 });
 
 test('emel tetamu: warkah, doa dan tandatangan', () => {
-  const { html, teks } = E.binaEmelTetamu(TIDAK, PAUTAN);
-  for (const s of [html, teks]) {
-    assert.match(s, /Kehadiran dan doa restu anda amat bermakna buat kami/);
-    assert.match(s, /بَارَكَ ٱللَّٰهُ لَكُمَا/);
-    assert.match(s, /Semoga Allah memberkati kamu berdua/);
-    assert.match(s, /Shah & Syaf|Shah &amp; Syaf/);
+  for (const r of [HADIR, TIDAK]) {
+    const { html, teks } = E.binaEmelTetamu(r, PAUTAN);
+    for (const s of [html, teks]) {
+      assert.match(s, new RegExp('Buat ' + r.nama + ' yang kami kasihi'));
+      assert.match(s, /بَارَكَ ٱللَّٰهُ لَكُمَا/);
+      assert.match(s, /Semoga Allah memberkati kamu berdua/);
+      assert.match(s, /Dengan penuh kasih/);
+      assert.match(s, /Shah & Syaf|Shah &amp; Syaf/);
+    }
   }
+});
+
+test('emel tetamu: warkah ikut kehadiran', () => {
+  const hadir = E.binaEmelTetamu(HADIR, PAUTAN).teks;
+  const tidak = E.binaEmelTetamu(TIDAK, PAUTAN).teks;
+  assert.match(hadir, /Kehadiran anda bukan sekadar memenuhi majlis/);
+  assert.doesNotMatch(hadir, /Jarak tidak pernah mengurangkan erti sebuah restu/);
+  assert.match(tidak, /Jarak tidak pernah mengurangkan erti sebuah restu/);
+  assert.doesNotMatch(tidak, /Kehadiran anda bukan sekadar memenuhi majlis/);
 });
 
 test('emel tetamu tidak hadir: status lain, tiada butang navigasi', () => {

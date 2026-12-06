@@ -18,7 +18,17 @@ export const MAJLIS = {
 };
 
 export const WARKAH = {
-  ayat: 'Kehadiran dan doa restu anda amat bermakna buat kami. Semoga ikatan yang dimeterai ini diberkati Allah, dan semoga kita dapat bertemu dan meraikannya bersama.',
+  hadir: [
+    'Terima kasih kerana sudi meluangkan masa untuk bersama kami pada hari yang paling bermakna dalam hidup kami. Kehadiran anda bukan sekadar memenuhi majlis, tetapi melengkapkan kegembiraan kami berdua dan keluarga.',
+    'Setiap senyuman, doa dan restu yang anda bawa akan kami simpan sebagai kenangan yang paling indah. Semoga perjalanan anda ke majlis dipermudahkan, dan semoga Allah membalas kebaikan anda dengan keberkatan yang berlipat ganda.',
+    'Kami nantikan kehadiran anda.',
+  ],
+  tidakHadir: [
+    'Terima kasih kerana mengingati kami pada hari yang paling bermakna dalam hidup kami. Walaupun anda tidak dapat bersama, ingatan dan doa anda sudah cukup bermakna buat kami berdua dan keluarga.',
+    'Jarak tidak pernah mengurangkan erti sebuah restu. Semoga anda sentiasa dalam kesihatan dan kebahagiaan, dan semoga Allah membalas kebaikan anda dengan keberkatan yang berlipat ganda.',
+    'Semoga kita dapat bertemu lagi dalam keadaan yang lebih baik.',
+  ],
+  penutup: 'Dengan penuh kasih,',
   doa: 'بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
   maksud: '“Semoga Allah memberkati kamu berdua, melimpahkan keberkatan ke atas kamu, dan menghimpunkan kamu berdua dalam kebaikan.”',
   tandatangan: 'Shah & Syaf',
@@ -133,12 +143,14 @@ function butang(teks, href, utama) {
   return '<a href="' + esc(href) + '" target="_blank" style="display:inline-block;margin:4px;padding:11px 18px;border:1px solid ' + W.maroon + ';border-radius:999px;background:' + latar + ';color:' + warna + ';font-family:' + SERIF + ';font-size:15px;text-decoration:none;">' + esc(teks) + '</a>';
 }
 
-function blokWarkah() {
+function blokWarkah(nama, hadir) {
   return tajukKecil('Warkah penghargaan') +
-    perenggan(esc(WARKAH.ayat), 'text-align:center;') +
+    perenggan('<em>Buat ' + esc(nama) + ' yang kami kasihi,</em>', 'padding-top:10px;color:' + W.maroon + ';') +
+    (hadir ? WARKAH.hadir : WARKAH.tidakHadir).map((p) => perenggan(esc(p), 'padding-top:8px;')).join('') +
     '<tr><td align="center" dir="rtl" lang="ar" style="padding:16px 32px 4px;font-size:22px;line-height:1.8;color:' + W.maroon + ';font-family:\'Amiri\',\'Traditional Arabic\',serif;">' + esc(WARKAH.doa) + '</td></tr>' +
     perenggan('<em>' + esc(WARKAH.maksud) + '</em>', 'text-align:center;font-size:15px;color:' + W.maroonLembut + ';') +
-    '<tr><td align="center" style="padding:14px 32px 4px;font-size:28px;font-style:italic;color:' + W.maroon + ';">' + esc(WARKAH.tandatangan) + '</td></tr>';
+    '<tr><td align="center" style="padding:18px 32px 0;font-size:15px;font-style:italic;color:' + W.maroonLembut + ';">' + esc(WARKAH.penutup) + '</td></tr>' +
+    '<tr><td align="center" style="padding:2px 32px 4px;font-size:28px;font-style:italic;color:' + W.maroon + ';">' + esc(WARKAH.tandatangan) + '</td></tr>';
 }
 
 function kaki(teks) {
@@ -154,8 +166,8 @@ export function binaEmelTetamu(r, pautanJemputan) {
   const hadir = !!r.hadir;
   const statusNilai = hadir ? r.bilangan + ' orang' : 'Tidak dapat hadir';
   const pembuka = hadir
-    ? 'Terima kasih kerana mengesahkan kehadiran. RSVP anda telah kami terima dan kami tidak sabar untuk meraikan hari bahagia ini bersama anda.'
-    : 'Terima kasih kerana memaklumkan. RSVP anda telah kami terima. Walaupun anda tidak dapat hadir, doa restu anda tetap amat kami hargai.';
+    ? 'RSVP anda telah kami terima. Berikut pengesahan kehadiran dan butiran majlis untuk rujukan anda.'
+    : 'RSVP anda telah kami terima. Berikut butiran majlis untuk rujukan anda.';
 
   let isi = kepala(pautanJemputan) +
     perenggan('Assalamualaikum <strong>' + esc(nama) + '</strong>,', 'padding-top:18px;') +
@@ -182,7 +194,7 @@ export function binaEmelTetamu(r, pautanJemputan) {
       '<tr><td style="padding:6px 32px;"><div style="border-left:3px solid ' + W.emas + ';padding:8px 14px;font-size:16px;font-style:italic;line-height:1.6;color:' + W.maroonGelap + ';white-space:pre-line;">' + esc(r.ucapan) + '</div></td></tr>';
   }
 
-  isi += blokWarkah();
+  isi += blokWarkah(nama, hadir);
 
   if (pautanJemputan) {
     isi += '<tr><td align="center" style="padding:18px 24px 0;">' + butang('Buka kad jemputan', pautanJemputan, false) + '</td></tr>';
@@ -208,7 +220,9 @@ export function binaEmelTetamu(r, pautanJemputan) {
     teks.push('', 'Waze: ' + MAJLIS.waze, 'Google Maps: ' + MAJLIS.maps, 'Tambah ke kalendar: ' + pautanKalendar(pautanJemputan));
   }
   if (!hadir && r.ucapan) teks.push('', 'Ucapan anda:', String(r.ucapan));
-  teks.push('', WARKAH.ayat, '', WARKAH.doa, WARKAH.maksud, '', WARKAH.tandatangan);
+  teks.push('', 'WARKAH PENGHARGAAN', '', 'Buat ' + nama + ' yang kami kasihi,', '');
+  (hadir ? WARKAH.hadir : WARKAH.tidakHadir).forEach((p) => teks.push(p, ''));
+  teks.push(WARKAH.doa, WARKAH.maksud, '', WARKAH.penutup, WARKAH.tandatangan);
   if (pautanJemputan) teks.push('', 'Kad jemputan: ' + pautanJemputan);
 
   return {
