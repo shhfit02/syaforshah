@@ -465,7 +465,7 @@ a { color: var(--maroon); }
 .medan { display: grid; gap: 6px; border: 0; }
 .medan > span, .medan legend { font-weight: 600; font-size: 1.05rem; }
 .medan small { font-weight: 400; font-style: italic; color: var(--maroon-lembut); }
-.borang input[type="text"], .borang select, .borang textarea {
+.borang input[type="text"], .borang input[type="email"], .borang select, .borang textarea {
   width: 100%;
   font: 500 1.08rem/1.4 var(--serif);
   color: var(--maroon-gelap);
@@ -479,6 +479,7 @@ a { color: var(--maroon); }
 .borang input::placeholder, .borang textarea::placeholder { color: rgba(142, 59, 74, .55); font-style: italic; }
 .borang :is(input, select, textarea):focus { outline: 2px solid var(--emas); outline-offset: 1px; border-color: var(--maroon); }
 .kiraan-aksara { justify-self: end; }
+.medan-nota { font-size: .9rem; line-height: 1.35; }
 
 .pilihan-hadir { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pilihan-hadir legend { margin-bottom: 6px; }

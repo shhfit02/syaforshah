@@ -57,6 +57,26 @@ test('sahkanRsvp: hadir mesti dipilih (boolean)', () => {
   assert.equal(sahkanRsvp({ nama: 'Ali', hadir: undefined, bilangan: 1, ucapan: '' }).ok, false);
 });
 
+test('sahkanRsvp: emel dibuang ruang dan disimpan', () => {
+  const r = sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 2, ucapan: '', emel: '  Ali.Abu@Contoh.com.my ' });
+  assert.equal(r.ok, true);
+  assert.equal(r.data.emel, 'Ali.Abu@Contoh.com.my');
+});
+
+test('sahkanRsvp: emel kosong => tiada medan emel dihantar', () => {
+  const r = sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 2, ucapan: '', emel: '   ' });
+  assert.equal(r.ok, true);
+  assert.equal('emel' in r.data, false);
+});
+
+test('sahkanRsvp: emel tidak sah ditolak', () => {
+  for (const emel of ['ali', 'ali@', 'ali@contoh', '@contoh.com', 'ali @contoh.com', 'a@b.c\nBcc:x@y.z', 'a'.repeat(250) + '@x.com']) {
+    const r = sahkanRsvp({ nama: 'Ali', hadir: true, bilangan: 1, ucapan: '', emel });
+    assert.equal(r.ok, false, emel);
+    assert.match(r.ralat, /emel/i);
+  }
+});
+
 test('pautanKalendarGoogle: tarikh dalam UTC dan teks dikod', () => {
   const url = pautanKalendarGoogle({
     tajuk: 'Walimatul Urus Shah & Syaf',

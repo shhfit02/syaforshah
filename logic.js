@@ -46,7 +46,17 @@
     var ucapan = String(input.ucapan == null ? '' : input.ucapan).trim();
     if (ucapan.length > 500) return { ok: false, ralat: 'Ucapan terlalu panjang (maksimum 500 aksara).' };
 
-    return { ok: true, data: { nama: nama, hadir: input.hadir, bilangan: bilangan, ucapan: ucapan || null } };
+    var data = { nama: nama, hadir: input.hadir, bilangan: bilangan, ucapan: ucapan || null };
+
+    var emel = String(input.emel == null ? '' : input.emel).trim();
+    if (emel) {
+      if (emel.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) {
+        return { ok: false, ralat: 'Sila semak alamat emel anda.' };
+      }
+      data.emel = emel;
+    }
+
+    return { ok: true, data: data };
   }
 
   function keUtcRingkas(iso) {

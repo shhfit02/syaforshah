@@ -64,7 +64,67 @@ select count(*) as keluarga, sum(bilangan) as orang from rsvp where hadir;
 
 Orang awam hanya nampak hadiah yang *sudah ditanda*. Mereka tidak nampak *siapa* yang menanda.
 
-## 5. Hos (Netlify)
+## 5. Emel pengesahan RSVP (Gmail)
+
+Setiap kali RSVP dihantar:
+- **Anda** menerima notifikasi "RSVP baru: …".
+- **Tetamu** yang mengisi emel menerima pengesahan RSVP, butiran majlis dan warkah penghargaan.
+
+Emel dihantar daripada Gmail anda melalui Supabase Edge Function. Kata laluan Gmail tidak pernah masuk ke laman web. Templat emel ada dalam `supabase/functions/rsvp-emel/emel.js`.
+
+Selagi langkah di bawah belum siap, RSVP tetap berfungsi seperti biasa. Cuma tiada emel dihantar.
+
+**A. Cipta App Password Gmail**
+1. Buka <https://myaccount.google.com/security> dan hidupkan **Pengesahan 2 Langkah** (2-Step Verification).
+2. Buka <https://myaccount.google.com/apppasswords>. Taip nama `Jemputan`, tekan **Cipta**, dan salin kata laluan 16 aksara yang diberi.
+
+**B. Tambah lajur emel**
+1. Dalam **SQL Editor**, jalankan `supabase/emel.sql`.
+
+**C. Cipta fungsi**
+1. Pergi ke Dashboard → **Edge Functions** → **Deploy a new function** → **Via Editor**.
+2. Namakan fungsi `rsvp-emel`.
+3. Tampal isi `supabase/functions/rsvp-emel/index.ts` ke dalam fail `index.ts`.
+4. Tambah fail baru bernama `emel.js` dan tampal isi `supabase/functions/rsvp-emel/emel.js` ke dalamnya.
+5. Tekan **Deploy function**.
+6. Dalam tetapan fungsi, **matikan "Verify JWT"** (Enforce JWT verification) dan simpan. Fungsi ini dilindungi oleh kunci rahsia webhook, bukan JWT.
+
+**D. Masukkan rahsia**
+Pergi ke **Edge Functions → Secrets** dan tambah:
+
+| Nama | Nilai |
+|---|---|
+| `GMAIL_USER` | alamat Gmail anda |
+| `GMAIL_APP_PASSWORD` | kata laluan 16 aksara dari langkah A |
+| `RAHSIA_WEBHOOK` | rentetan rawak yang panjang. Jana dengan `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"` |
+| `EMEL_PENGANTIN` | (pilihan) emel penerima notifikasi. Jika tidak diisi, notifikasi dihantar ke `GMAIL_USER` |
+| `PAUTAN_JEMPUTAN` | URL laman jemputan, cth. `https://syaforshah.vercel.app`. Diperlukan untuk gambar bunga dan butang "Buka kad jemputan" dalam emel |
+
+**E. Cipta webhook**
+1. Pergi ke **Database → Webhooks** dan tekan **Create a new hook**. Jika diminta, aktifkan webhooks dahulu.
+2. Isi tetapan berikut:
+   - Nama: `rsvp-emel`
+   - Jadual: `rsvp`
+   - Events: **Insert** sahaja
+   - Jenis: **Supabase Edge Functions** → `rsvp-emel`, kaedah `POST`, timeout `5000`
+   - HTTP Headers: tambah `x-rahsia-webhook`, dengan nilai **sama** seperti `RAHSIA_WEBHOOK`
+3. Tekan **Create webhook**.
+
+**F. Uji**
+1. Isi RSVP di laman menggunakan emel anda sendiri.
+2. Semak peti masuk. Pada kali pertama, emel mungkin masuk ke folder **Spam**: tandakan "Bukan spam".
+3. Jika tiada emel, semak **Edge Functions → rsvp-emel → Logs**.
+4. Padam RSVP ujian di Table Editor selepas selesai.
+
+**Had:**
+- Satu alamat emel menerima maksimum 3 emel sehari.
+- Jumlah emel tetamu maksimum 60 sejam. Ini supaya Gmail anda tidak boleh disalah guna untuk spam.
+- Notifikasi kepada anda tetap dihantar walaupun had dicapai.
+- Gmail sendiri menghadkan sekitar 500 emel sehari.
+
+**Pratonton templat:** jalankan `node tools/jana-pratonton-emel.mjs`, kemudian buka `pratonton-emel/index.html` melalui pelayan setempat. Folder ini dijana dan tidak di-commit.
+
+## 6. Hos (Netlify)
 
 1. Pergi ke <https://app.netlify.com/drop>.
 2. Seret **seluruh folder** projek ini ke situ.

@@ -196,6 +196,7 @@
       hadir: hadirEl ? hadirEl.value === 'ya' : undefined,
       bilangan: borang.elements.bilangan.value,
       ucapan: ucapanInput.value,
+      emel: borang.elements.emel.value,
     });
     if (!semakan.ok) {
       tunjukStatus(semakan.ralat, 'ralat');
@@ -207,14 +208,27 @@
     btnHantar.textContent = 'Menghantar…';
     tunjukStatus('');
 
+    var emelDihantar = !!semakan.data.emel;
     db.from('rsvp').insert(semakan.data).then(function (res) {
+      // Lajur emel belum dicipta di Supabase (supabase/emel.sql belum dijalankan):
+      // hantar semula tanpa emel supaya RSVP tetap diterima.
+      if (res.error && emelDihantar && (res.error.code === 'PGRST204' || /emel/i.test(res.error.message || ''))) {
+        console.warn('Lajur emel belum wujud, RSVP dihantar tanpa emel:', res.error);
+        emelDihantar = false;
+        var tanpaEmel = Object.assign({}, semakan.data);
+        delete tanpaEmel.emel;
+        return db.from('rsvp').insert(tanpaEmel);
+      }
+      return res;
+    }).then(function (res) {
       if (res.error) throw res.error;
       borang.reset();
       medanBilangan.hidden = false;
       kiraanAksara.textContent = '0 / 500';
-      tunjukStatus(semakan.data.hadir
+      tunjukStatus((semakan.data.hadir
         ? 'Terima kasih, ' + semakan.data.nama + '. Kami nantikan kehadiran anda.'
-        : 'Terima kasih atas ucapan dan doa anda, ' + semakan.data.nama + '.', 'berjaya');
+        : 'Terima kasih atas ucapan dan doa anda, ' + semakan.data.nama + '.') +
+        (emelDihantar ? ' Pengesahan akan dihantar ke ' + semakan.data.emel + '.' : ''), 'berjaya');
       return muatUcapan();
     }).catch(function (err) {
       console.warn('Gagal menghantar RSVP:', err);
