@@ -149,13 +149,34 @@
     senarai.forEach(function (u) {
       var li = document.createElement('li');
       li.className = 'ucapan-kad';
+
+      var avatar = document.createElement('span');
+      avatar.className = 'ucapan-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.innerHTML = '<svg viewBox="0 0 40 40"><use href="#ikon-orang"/></svg>';
+
+      var isi = document.createElement('div');
+      isi.className = 'ucapan-isi';
+      var kepala = document.createElement('div');
+      kepala.className = 'ucapan-kepala';
+      var nama = document.createElement('b');
+      nama.className = 'ucapan-nama';
+      nama.textContent = u.nama;
+      kepala.appendChild(nama);
+      var tarikh = J.tarikhRingkas(u.created_at);
+      if (tarikh) {
+        var masa = document.createElement('time');
+        masa.className = 'ucapan-masa';
+        masa.dateTime = u.created_at;
+        masa.textContent = tarikh;
+        kepala.appendChild(masa);
+      }
       var p = document.createElement('p');
+      p.className = 'ucapan-teks';
       p.textContent = u.ucapan;
-      var kaki = document.createElement('footer');
-      var b = document.createElement('b');
-      b.textContent = u.nama;
-      kaki.append('— ', b);
-      li.append(p, kaki);
+      isi.append(kepala, p);
+
+      li.append(avatar, isi);
       ul.appendChild(li);
     });
     $('#ucapan-kosong').hidden = senarai.length > 0;

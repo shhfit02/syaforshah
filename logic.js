@@ -115,8 +115,18 @@
     return 'hadiah';
   }
 
+  var BULAN_RINGKAS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+
+  // "7 Dis 2026" dalam waktu Malaysia (UTC+8, tiada waktu jimat siang).
+  function tarikhRingkas(iso) {
+    var ms = Date.parse(iso == null ? '' : iso);
+    if (isNaN(ms)) return '';
+    var d = new Date(ms + 8 * 3600e3);
+    return d.getUTCDate() + ' ' + BULAN_RINGKAS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
   var api = {
-    pilihIkon: pilihIkon,
+    pilihIkon: pilihIkon, tarikhRingkas: tarikhRingkas,
     kiraBaki: kiraBaki, binaKalendar: binaKalendar, sahkanRsvp: sahkanRsvp,
     pautanKalendarGoogle: pautanKalendarGoogle, sahkanTuntutan: sahkanTuntutan, pautanSelamat: pautanSelamat,
   };

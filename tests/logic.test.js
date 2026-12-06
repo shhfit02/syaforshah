@@ -1,6 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle, sahkanTuntutan, pautanSelamat, pilihIkon } = require('../logic.js');
+const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle, sahkanTuntutan, pautanSelamat, pilihIkon, tarikhRingkas } = require('../logic.js');
+
+test('tarikhRingkas: tarikh dalam waktu Malaysia (UTC+8), bulan Melayu', () => {
+  assert.equal(tarikhRingkas('2026-12-06T16:28:04.570903+00:00'), '7 Dis 2026');
+  assert.equal(tarikhRingkas('2026-12-06T15:59:59Z'), '6 Dis 2026');
+  assert.equal(tarikhRingkas('2027-08-01T00:00:00+08:00'), '1 Ogo 2027');
+});
+
+test('tarikhRingkas: input tidak sah => rentetan kosong', () => {
+  assert.equal(tarikhRingkas(null), '');
+  assert.equal(tarikhRingkas('bukan tarikh'), '');
+});
 
 const MAJLIS = Date.parse('2027-01-01T14:00:00+08:00');
 
