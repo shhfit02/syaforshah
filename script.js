@@ -226,21 +226,20 @@
     });
   });
 
-  /* ---------- Bunga di sudut setiap bahagian (berselang kanan/kiri) ---------- */
-  function tambahBunga(bahagian, sudut) {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'bunga ' + sudut);
-    svg.setAttribute('aria-hidden', 'true');
-    var use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', '#bunga-sudut');
-    svg.appendChild(use);
-    bahagian.prepend(svg);
+  /* ---------- Bunga cat air di sudut setiap bahagian (berselang kanan/kiri) ---------- */
+  function tambahBunga(bahagian, fail, sudut) {
+    var img = document.createElement('img');
+    img.className = 'bunga-cat ' + sudut;
+    img.src = 'images/' + fail;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.loading = 'lazy';
+    bahagian.prepend(img);
   }
   document.querySelectorAll('.bahagian:not(.hero)').forEach(function (b, i) {
-    tambahBunga(b, i % 2 === 0 ? 'sudut-kanan-atas' : 'sudut-kiri-atas');
+    tambahBunga(b, 'bunga-sudut-atas.webp', i % 2 === 0 ? 'sudut-kanan-atas' : 'sudut-kiri-atas');
   });
-  tambahBunga($('.warkah'), 'sudut-kanan-bawah');
+  tambahBunga($('.warkah'), 'bunga-sudut-bawah.webp', 'sudut-kanan-bawah');
 
   /* ---------- Salam kaut ---------- */
   var qr = $('#qr-gambar');

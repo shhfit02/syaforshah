@@ -558,21 +558,33 @@ a { color: var(--maroon); }
 }
 .kaki p { margin: 0 20px 24px; }
 
-/* ---------- Bunga ---------- */
-.bahagian { position: relative; }
-.bunga {
+/* ---------- Bunga cat air ---------- */
+.bahagian { position: relative; isolation: isolate; }
+.bunga-cat {
   position: absolute;
-  width: 112px;
-  height: 112px;
+  z-index: -1;
+  height: auto;
   pointer-events: none;
-  filter: url(#lukisan-tangan);
+  user-select: none;
 }
-.bunga-besar { width: 190px; height: 190px; }
-.sudut-kiri-atas { top: 0; left: 0; }
-.sudut-kanan-atas { top: 0; right: 0; transform: scaleX(-1); }
-.sudut-kiri-bawah { bottom: 0; left: 0; transform: scaleY(-1); }
-.sudut-kanan-bawah { bottom: 0; right: 0; transform: scale(-1, -1); }
-.hero .sudut-kiri-atas { top: 22px; }
+.sudut-kanan-atas { top: -8px; right: -18px; width: 118px; }
+.sudut-kiri-atas { top: -8px; left: -18px; width: 118px; transform: scaleX(-1); }
+.sudut-kanan-bawah { bottom: -6px; right: -16px; width: 120px; }
+.hero-bunga-atas { top: 10px; right: -34px; width: 215px; }
+.hero-bunga-bawah { bottom: -10px; left: -46px; width: 150px; }
+.untaian { display: block; width: calc(100% + 40px); max-width: none; height: auto; margin: 26px -20px 22px; }
+.sampul-untaian {
+  position: absolute;
+  z-index: 4;
+  left: 2%;
+  top: 1%;
+  width: 96%;
+  height: auto;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.sampul.terbuka .sampul-untaian { opacity: 0; }
+.sampul .sampul-arahan { bottom: -44px; }
 
 /* ---------- Salam kaut ---------- */
 .qr-bingkai {
