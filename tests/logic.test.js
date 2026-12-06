@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle } = require('../logic.js');
+const { kiraBaki, binaKalendar, sahkanRsvp, pautanKalendarGoogle, sahkanTuntutan, pautanSelamat } = require('../logic.js');
 
 const MAJLIS = Date.parse('2027-01-01T14:00:00+08:00');
 
@@ -68,4 +68,24 @@ test('pautanKalendarGoogle: tarikh dalam UTC dan teks dikod', () => {
   assert.ok(url.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE'));
   assert.ok(url.includes('dates=20270101T060000Z%2F20270101T100000Z'), url);
   assert.ok(url.includes('text=Walimatul%20Urus%20Shah%20%26%20Syaf'), url);
+});
+
+test('sahkanTuntutan: buang ruang pada nama', () => {
+  assert.deepEqual(sahkanTuntutan({ nama: '  Mak Long  ' }), { ok: true, data: { nama: 'Mak Long' } });
+});
+
+test('sahkanTuntutan: nama kosong atau lebih 80 aksara ditolak', () => {
+  const kosong = sahkanTuntutan({ nama: '  ' });
+  assert.equal(kosong.ok, false);
+  assert.match(kosong.ralat, /nama/i);
+  assert.equal(sahkanTuntutan({ nama: 'a'.repeat(81) }).ok, false);
+});
+
+test('pautanSelamat: hanya http/https diterima', () => {
+  assert.equal(pautanSelamat('https://shopee.com.my/produk?id=1'), 'https://shopee.com.my/produk?id=1');
+  assert.equal(pautanSelamat('http://contoh.my'), 'http://contoh.my/');
+  assert.equal(pautanSelamat('javascript:alert(1)'), null);
+  assert.equal(pautanSelamat('shopee.com.my'), null);
+  assert.equal(pautanSelamat(''), null);
+  assert.equal(pautanSelamat(null), null);
 });

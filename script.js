@@ -225,4 +225,179 @@
       btnHantar.textContent = 'Hantar RSVP';
     });
   });
+
+  /* ---------- Bunga di sudut setiap bahagian (berselang kanan/kiri) ---------- */
+  function tambahBunga(bahagian, sudut) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'bunga ' + sudut);
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#bunga-sudut');
+    svg.appendChild(use);
+    bahagian.prepend(svg);
+  }
+  document.querySelectorAll('.bahagian:not(.hero)').forEach(function (b, i) {
+    tambahBunga(b, i % 2 === 0 ? 'sudut-kanan-atas' : 'sudut-kiri-atas');
+  });
+  tambahBunga($('.warkah'), 'sudut-kanan-bawah');
+
+  /* ---------- Salam kaut ---------- */
+  var qr = $('#qr-gambar');
+  function qrTiada() { var f = $('#qr-bingkai'); if (f) f.remove(); }
+  qr.addEventListener('error', qrTiada);
+  if (qr.complete && qr.naturalWidth === 0) qrTiada();
+
+  var btnSalin = $('#btn-salin');
+  var salinStatus = $('#salin-status');
+  function salinFallback(teks) {
+    var ta = document.createElement('textarea');
+    ta.value = teks;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  btnSalin.addEventListener('click', function () {
+    var teks = btnSalin.dataset.salin;
+    var selesai = function (ok) {
+      salinStatus.textContent = ok ? 'Nombor akaun disalin.' : 'Tidak dapat menyalin. Sila salin nombor secara manual.';
+      clearTimeout(btnSalin._pemasa);
+      btnSalin._pemasa = setTimeout(function () { salinStatus.textContent = ''; }, 3000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teks).then(function () { selesai(true); }, function () { selesai(salinFallback(teks)); });
+    } else {
+      selesai(salinFallback(teks));
+    }
+  });
+
+  /* ---------- Senarai hadiah ---------- */
+  var ulHadiah = $('#senarai-hadiah');
+  var statusHadiah = $('#hadiah-status');
+
+  function el(tag, kelas, teks) {
+    var e = document.createElement(tag);
+    if (kelas) e.className = kelas;
+    if (teks != null) e.textContent = teks;
+    return e;
+  }
+
+  function jadikanDitanda(li, mesej, jenis) {
+    li.classList.add('ditanda');
+    li.querySelectorAll('.hadiah-borang, .btn-tanda').forEach(function (x) { x.remove(); });
+    li.appendChild(el('span', 'lencana', '✓ Sudah ditanda'));
+    if (mesej) li.appendChild(el('p', 'hadiah-mesej ' + jenis, mesej));
+  }
+
+  function bukaBorangHadiah(li, hadiah, btn) {
+    btn.hidden = true;
+    var borangH = el('form', 'borang hadiah-borang');
+    borangH.noValidate = true;
+    var label = el('label', 'medan');
+    label.appendChild(el('span', null, 'Nama anda'));
+    var input = el('input');
+    input.type = 'text';
+    input.name = 'nama';
+    input.maxLength = 80;
+    input.autocomplete = 'name';
+    input.value = borang.elements.nama.value.trim();
+    label.appendChild(input);
+    var butang = el('div', 'dua-butang');
+    var btnTanda = el('button', 'btn btn-kecil', 'Tanda hadiah');
+    btnTanda.type = 'submit';
+    var btnBatal = el('button', 'btn btn-kecil btn-garis', 'Batal');
+    btnBatal.type = 'button';
+    butang.append(btnTanda, btnBatal);
+    var mesej = el('p', 'hadiah-mesej');
+    mesej.setAttribute('role', 'status');
+    borangH.append(label, butang, mesej);
+    li.appendChild(borangH);
+    input.focus();
+
+    btnBatal.addEventListener('click', function () { borangH.remove(); btn.hidden = false; btn.focus(); });
+
+    var sedang = false;
+    borangH.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sedang) return;
+      var semak = J.sahkanTuntutan({ nama: input.value });
+      if (!semak.ok) { mesej.textContent = semak.ralat; mesej.className = 'hadiah-mesej ralat'; return; }
+      sedang = true;
+      btnTanda.disabled = btnBatal.disabled = true;
+      btnTanda.textContent = 'Menanda…';
+      mesej.textContent = '';
+      db.from('tuntutan_hadiah').insert({ hadiah_id: hadiah.id, nama: semak.data.nama }).then(function (res) {
+        if (res.error) {
+          if (res.error.code === '23505') {
+            jadikanDitanda(li, 'Maaf, hadiah ini baru sahaja ditanda oleh tetamu lain.', 'ralat');
+            return;
+          }
+          throw res.error;
+        }
+        jadikanDitanda(li, 'Terima kasih, ' + semak.data.nama + '. Hadiah ini telah ditanda untuk anda.', 'berjaya');
+      }).catch(function (err) {
+        console.warn('Gagal menanda hadiah:', err);
+        mesej.textContent = 'Hadiah tidak dapat ditanda. Semak sambungan internet anda dan cuba lagi.';
+        mesej.className = 'hadiah-mesej ralat';
+      }).finally(function () {
+        sedang = false;
+        btnTanda.disabled = btnBatal.disabled = false;
+        btnTanda.textContent = 'Tanda hadiah';
+      });
+    });
+  }
+
+  function paparHadiah(senarai, ditanda) {
+    ulHadiah.replaceChildren();
+    statusHadiah.textContent = senarai.length ? '' : 'Senarai hadiah akan dikemas kini tidak lama lagi.';
+    senarai.forEach(function (h) {
+      var li = el('li', 'hadiah-kad');
+      var info = el('div', 'hadiah-info');
+      info.appendChild(el('h3', null, h.nama));
+      if (h.keterangan) info.appendChild(el('p', null, h.keterangan));
+      var url = J.pautanSelamat(h.pautan);
+      if (url) {
+        var a = el('a', 'hadiah-pautan', 'Lihat contoh hadiah');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        info.appendChild(a);
+      }
+      li.appendChild(info);
+      if (ditanda.has(h.id)) {
+        jadikanDitanda(li);
+      } else {
+        var btn = el('button', 'btn btn-kecil btn-tanda', 'Saya nak hadiahkan ini');
+        btn.type = 'button';
+        btn.addEventListener('click', function () { bukaBorangHadiah(li, h, btn); });
+        li.appendChild(btn);
+      }
+      ulHadiah.appendChild(li);
+    });
+  }
+
+  if (!db) {
+    statusHadiah.textContent = 'Senarai hadiah belum diaktifkan.';
+  } else {
+    Promise.all([
+      db.from('hadiah').select('id, nama, keterangan, pautan, susunan').order('susunan').order('id'),
+      db.from('tuntutan_hadiah').select('hadiah_id'),
+    ]).then(function (r) {
+      if (r[0].error) throw r[0].error;
+      if (r[1].error) throw r[1].error;
+      paparHadiah(r[0].data || [], new Set((r[1].data || []).map(function (t) { return t.hadiah_id; })));
+    }).catch(function (err) {
+      console.warn('Gagal memuat senarai hadiah:', err);
+      var belumAda = err && (err.code === 'PGRST205' || err.code === '42P01');
+      statusHadiah.textContent = belumAda
+        ? 'Senarai hadiah belum diaktifkan.'
+        : 'Senarai hadiah tidak dapat dimuat sekarang. Cuba muat semula halaman.';
+    });
+  }
 })();

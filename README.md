@@ -15,12 +15,14 @@ Cari perkataan **`TUKAR`** dalam `index.html` dan `config.js`. Setiap tempat ber
 | Warna pakaian | *Panduan pakaian* |
 | Tarikh akhir RSVP | *Sahkan kehadiran* |
 | Nama & nombor telefon | *Hubungi kami*. Guna format `60123456789` dalam pautan `wa.me` dan `tel:+60…` |
+| Butiran akaun bank | *Salam kaut*. Ubah juga `data-salin` pada butang salin (nombor tanpa ruang) |
 
 Kalau anda tukar **tarikh atau masa mula majlis**, ubah `data-majlis-mula` pada `<body>`. Kiraan detik, kalendar dan pautan "Simpan dalam kalendar" semuanya ikut nilai ini. Kalendar dilukis untuk Januari 2027 dalam `script.js` (`binaKalendar(2027, 0)`).
 
 ## 2. Lagu & gambar (pilihan)
 
 - **Lagu:** letak fail di `audio/lagu.m4a`. Lagu mula dimainkan bila tetamu menekan cop sampul. Kalau fail tiada, butang muzik tidak dipaparkan.
+- **QR salam kaut:** letak gambar QR DuitNow anda di `images/qr-duitnow.png`. Kalau tiada, hanya butiran akaun dipaparkan.
 - **Gambar pengantin:** letak `images/gambar_shah.png` dan `images/gambar_syaf.png`, sebaik-baiknya berbentuk segi empat sama. Kalau tiada, monogram "S" dipaparkan.
 
 ## 3. Sambung Supabase (untuk RSVP & ucapan)
@@ -48,7 +50,21 @@ select count(*) as keluarga, sum(bilangan) as orang from rsvp where hadir;
 
 **Memadam ucapan yang tidak sesuai:** padam baris tersebut di Table Editor.
 
-## 4. Hos (Netlify)
+## 4. Senarai hadiah
+
+1. Dalam **SQL Editor**, jalankan `supabase/hadiah.sql`.
+2. (Pilihan) Jalankan `supabase/contoh-hadiah.sql` untuk memasukkan 6 hadiah contoh.
+3. Urus senarai di **Table Editor → hadiah**:
+   - `nama`: nama hadiah (wajib)
+   - `keterangan`: cth. saiz atau warna (pilihan)
+   - `pautan`: pautan Shopee atau Lazada, mesti bermula dengan `https://` (pilihan)
+   - `susunan`: turutan paparan, nombor kecil dahulu
+4. **Lihat siapa menanda apa:** buka **Table Editor → tuntutan_hadiah**. Lajur `hadiah_id` merujuk kepada `id` dalam jadual `hadiah`.
+5. **Batalkan tanda** (cth. tetamu tersilap): padam baris tersebut dalam `tuntutan_hadiah`.
+
+Orang awam hanya nampak hadiah yang *sudah ditanda*. Mereka tidak nampak *siapa* yang menanda.
+
+## 5. Hos (Netlify)
 
 1. Pergi ke <https://app.netlify.com/drop>.
 2. Seret **seluruh folder** projek ini ke situ.

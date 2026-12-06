@@ -61,7 +61,28 @@
       '&location=' + encodeURIComponent(o.lokasi);
   }
 
-  var api = { kiraBaki: kiraBaki, binaKalendar: binaKalendar, sahkanRsvp: sahkanRsvp, pautanKalendarGoogle: pautanKalendarGoogle };
+  function sahkanTuntutan(input) {
+    var nama = String(input.nama == null ? '' : input.nama).trim();
+    if (nama.length < 1) return { ok: false, ralat: 'Sila isi nama anda.' };
+    if (nama.length > 80) return { ok: false, ralat: 'Nama terlalu panjang (maksimum 80 aksara).' };
+    return { ok: true, data: { nama: nama } };
+  }
+
+  // Pulangkan URL yang dinormalkan jika ia http/https mutlak, jika tidak null.
+  function pautanSelamat(teks) {
+    if (!teks) return null;
+    try {
+      var u = new URL(String(teks));
+      return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  var api = {
+    kiraBaki: kiraBaki, binaKalendar: binaKalendar, sahkanRsvp: sahkanRsvp,
+    pautanKalendarGoogle: pautanKalendarGoogle, sahkanTuntutan: sahkanTuntutan, pautanSelamat: pautanSelamat,
+  };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Jemputan = api;
 })(typeof window !== 'undefined' ? window : globalThis);

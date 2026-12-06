@@ -116,3 +116,27 @@ Pemain muzik terapung (main/jeda) dan animasi muncul semasa menatal, seperti jem
 
 ## Diserahkan kepada pembina
 Bentuk tepat setiap lakaran SVG, perincian animasi dan jarak antara bahagian, selagi ia mengikut rasa jemputan tunang dan tema maroon & cream.
+
+---
+
+## Tambahan 1 (6 Dis 2026): bunga, salam kaut, senarai hadiah
+
+Diluluskan oleh pengguna.
+
+### Bunga
+- Lakaran bunga ros, daun dan putik dengan garisan halus. Ros dalam warna maroon, daun dalam warna emas, dan semuanya diberi penapis `lukisan-tangan`.
+- Hero: gubahan besar di sudut kiri atas dan kanan bawah.
+- Bahagian lain: setangkai kecil di sudut, berselang kiri dan kanan. Bunga tidak boleh menutup tajuk.
+
+### Salam kaut (QR)
+- Gambar `images/qr-duitnow.png`. Jika gambar tiada, bingkai QR disorok dan hanya butiran akaun dipaparkan.
+- Nama bank, nama pemilik dan nombor akaun ditanda `TUKAR`. Butang **Salin nombor akaun** menyalin nombor ke papan klip.
+
+### Senarai hadiah
+- Tetamu menanda hadiah, dan hadiah diserahkan semasa majlis.
+- Jadual `hadiah (id, created_at, nama ≤120, keterangan ≤300, pautan http(s), susunan)` diurus oleh pengantin melalui Table Editor. `anon` boleh SELECT `id, nama, keterangan, pautan, susunan` sahaja.
+- Jadual `tuntutan_hadiah (id, created_at, hadiah_id UNIQUE → hadiah, nama 1–80)`. `anon` boleh INSERT `hadiah_id, nama`, dan SELECT `hadiah_id` **sahaja**, jadi nama penanda kekal peribadi. Kekangan UNIQUE memastikan hanya penanda pertama yang berjaya (kod `23505` → "baru sahaja ditanda oleh tetamu lain").
+- Tetamu tidak boleh membatalkan tanda. Pembatalan dibuat oleh pengantin di Table Editor.
+- Pautan hanya dipaparkan jika ia bermula dengan `http://` atau `https://`.
+- Hadiah contoh disediakan dalam `supabase/contoh-hadiah.sql` (pilihan, hanya dimasukkan jika jadual kosong).
+- Susunan halaman: … RSVP, Ucapan, Salam kaut, Senarai hadiah, Hubungi, Warkah.
