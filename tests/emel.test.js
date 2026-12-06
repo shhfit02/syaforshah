@@ -8,8 +8,22 @@ const HADIR = { nama: 'Keluarga Ali', hadir: true, bilangan: 3, ucapan: 'Selamat
 const TIDAK = { nama: 'Aminah', hadir: false, bilangan: 0, ucapan: null, emel: 'aminah@contoh.com', created_at: '2026-12-07T04:30:00Z' };
 const PAUTAN = 'https://jemputan.contoh.com';
 
-test('emel tetamu: subjek tetap', () => {
-  assert.equal(E.binaEmelTetamu(HADIR, PAUTAN).subjek, 'RSVP diterima — Walimatul Urus Shah & Syaf');
+test('emel tetamu: subjek ikut kehadiran', () => {
+  assert.equal(E.binaEmelTetamu(HADIR, PAUTAN).subjek, 'Pengesahan Kehadiran — Walimatul Urus Shah & Syaf');
+  assert.equal(E.binaEmelTetamu(TIDAK, PAUTAN).subjek, 'Maklum Balas Kehadiran — Walimatul Urus Shah & Syaf');
+});
+
+test('emel tetamu: tiada perkataan RSVP', () => {
+  for (const r of [HADIR, TIDAK]) {
+    const e = E.binaEmelTetamu(r, PAUTAN);
+    assert.doesNotMatch(e.subjek + e.html + e.teks, /RSVP/);
+  }
+});
+
+test('emel tetamu: gambar bunga JPG dari laman, dengan saiz tetap', () => {
+  const { html } = E.binaEmelTetamu(HADIR, PAUTAN + '/');
+  assert.match(html, /<img src="https:\/\/jemputan\.contoh\.com\/images\/emel-bunga\.jpg" width="360" height="\d+"/);
+  assert.doesNotMatch(E.binaEmelTetamu(HADIR, '').html, /<img/);
 });
 
 test('emel tetamu hadir: status, bilangan dan butiran majlis', () => {

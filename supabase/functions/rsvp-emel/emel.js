@@ -96,7 +96,7 @@ function bekas(isi, pratajuk) {
 
 function kepala(pautanJemputan) {
   const bunga = pautanJemputan
-    ? '<img src="' + esc(pautanJemputan.replace(/\/$/, '') + '/images/bunga-untaian.webp') + '" width="360" alt="" style="display:block;margin:0 auto 6px;width:100%;max-width:360px;height:auto;border:0;">'
+    ? '<img src="' + esc(pautanJemputan.replace(/\/$/, '') + '/images/emel-bunga.jpg') + '" width="360" height="139" alt="" style="display:block;margin:0 auto 6px;width:100%;max-width:360px;height:auto;border:0;">'
     : '';
   return '<tr><td align="center" style="padding:28px 28px 8px;">' + bunga +
     '<div style="font-size:15px;font-style:italic;letter-spacing:1px;color:' + W.maroonLembut + ';">Walimatul Urus</div>' +
@@ -166,13 +166,13 @@ export function binaEmelTetamu(r, pautanJemputan) {
   const hadir = !!r.hadir;
   const statusNilai = hadir ? r.bilangan + ' orang' : 'Tidak dapat hadir';
   const pembuka = hadir
-    ? 'RSVP anda telah kami terima. Berikut pengesahan kehadiran dan butiran majlis untuk rujukan anda.'
-    : 'RSVP anda telah kami terima. Berikut butiran majlis untuk rujukan anda.';
+    ? 'Pengesahan kehadiran anda telah kami terima. Berikut butiran majlis untuk rujukan anda.'
+    : 'Maklum balas kehadiran anda telah kami terima. Berikut butiran majlis untuk rujukan anda.';
 
   let isi = kepala(pautanJemputan) +
     perenggan('Assalamualaikum <strong>' + esc(nama) + '</strong>,', 'padding-top:18px;') +
     perenggan(esc(pembuka)) +
-    kadStatus(hadir ? 'Kehadiran disahkan' : 'Status RSVP', statusNilai, hadir) +
+    kadStatus(hadir ? 'Kehadiran disahkan' : 'Status kehadiran', statusNilai, hadir) +
     tajukKecil('Butiran majlis') +
     jadualButiran([
       ['Tarikh', esc(MAJLIS.tarikh) + '<br><span style="font-size:14px;font-style:italic;color:' + W.maroonLembut + ';">' + esc(MAJLIS.hijri) + '</span>'],
@@ -200,14 +200,14 @@ export function binaEmelTetamu(r, pautanJemputan) {
     isi += '<tr><td align="center" style="padding:18px 24px 0;">' + butang('Buka kad jemputan', pautanJemputan, false) + '</td></tr>';
   }
 
-  isi += kaki('Emel ini dihantar kerana RSVP dibuat atas nama ' + esc(nama) + ' di kad jemputan Shah &amp; Syaf. Jika bukan anda yang membuatnya, abaikan emel ini.');
+  isi += kaki('Emel ini dihantar kerana maklum balas kehadiran dibuat atas nama ' + esc(nama) + ' di kad jemputan Shah &amp; Syaf. Jika bukan anda yang membuatnya, abaikan emel ini.');
 
   const teks = [
     'Assalamualaikum ' + nama + ',',
     '',
     pembuka,
     '',
-    (hadir ? 'Kehadiran disahkan: ' : 'Status RSVP: ') + statusNilai,
+    (hadir ? 'Kehadiran disahkan: ' : 'Status kehadiran: ') + statusNilai,
     '',
     'BUTIRAN MAJLIS',
     'Tarikh: ' + MAJLIS.tarikh + ' (' + MAJLIS.hijri + ')',
@@ -226,8 +226,8 @@ export function binaEmelTetamu(r, pautanJemputan) {
   if (pautanJemputan) teks.push('', 'Kad jemputan: ' + pautanJemputan);
 
   return {
-    subjek: 'RSVP diterima — ' + MAJLIS.tajuk,
-    html: bekas(isi, (hadir ? 'Kehadiran disahkan, ' + statusNilai : 'RSVP anda telah diterima') + ' — ' + MAJLIS.tarikh),
+    subjek: (hadir ? 'Pengesahan Kehadiran' : 'Maklum Balas Kehadiran') + ' — ' + MAJLIS.tajuk,
+    html: bekas(isi, (hadir ? 'Kehadiran disahkan, ' + statusNilai : 'Maklum balas anda telah diterima') + ' — ' + MAJLIS.tarikh),
     teks: teks.join('\n'),
   };
 }
