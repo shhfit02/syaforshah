@@ -128,3 +128,10 @@ test('had spam: maksimum 3 sehari untuk satu alamat, 60 sejam untuk semua', () =
   assert.equal(E.bolehEmelTetamu(4, 1), false);
   assert.equal(E.bolehEmelTetamu(1, 61), false);
 });
+
+test('supabase/dashboard/rsvp-emel.ts sepadan dengan sumber (jalankan: node tools/bina-satu-fail.mjs)', async () => {
+  const fs = require('node:fs');
+  const { binaSatuFail, SASARAN } = await import('../tools/bina-satu-fail.mjs');
+  const fail = fs.readFileSync(SASARAN, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(fail, binaSatuFail());
+});

@@ -70,7 +70,7 @@ Setiap kali RSVP dihantar:
 - **Anda** menerima notifikasi "RSVP baru: …".
 - **Tetamu** yang mengisi emel menerima pengesahan RSVP, butiran majlis dan warkah penghargaan.
 
-Emel dihantar daripada Gmail anda melalui Supabase Edge Function. Kata laluan Gmail tidak pernah masuk ke laman web. Templat emel ada dalam `supabase/functions/rsvp-emel/emel.js`.
+Emel dihantar daripada Gmail anda melalui Supabase Edge Function. Kata laluan Gmail tidak pernah masuk ke laman web. Templat emel ada dalam `supabase/functions/rsvp-emel/emel.js`. Selepas mengubah templat, jalankan `node tools/bina-satu-fail.mjs` untuk menjana semula `supabase/dashboard/rsvp-emel.ts`, kemudian tampal semula di dashboard.
 
 Selagi langkah di bawah belum siap, RSVP tetap berfungsi seperti biasa. Cuma tiada emel dihantar.
 
@@ -84,8 +84,8 @@ Selagi langkah di bawah belum siap, RSVP tetap berfungsi seperti biasa. Cuma tia
 **C. Cipta fungsi**
 1. Pergi ke Dashboard → **Edge Functions** → **Deploy a new function** → **Via Editor**.
 2. Namakan fungsi `rsvp-emel`.
-3. Tampal isi `supabase/functions/rsvp-emel/index.ts` ke dalam fail `index.ts`.
-4. Tambah fail baru bernama `emel.js` dan tampal isi `supabase/functions/rsvp-emel/emel.js` ke dalamnya.
+3. Buka `supabase/dashboard/rsvp-emel.ts` dan salin **seluruh** isinya (Ctrl+A, Ctrl+C).
+4. Dalam editor, padam semua isi `index.ts` dan tampal (Ctrl+V). Fail ini sudah mengandungi templat emel, jadi tiada fail lain perlu ditambah.
 5. Tekan **Deploy function**.
 6. Dalam tetapan fungsi, **matikan "Verify JWT"** (Enforce JWT verification) dan simpan. Fungsi ini dilindungi oleh kunci rahsia webhook, bukan JWT.
 
