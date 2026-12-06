@@ -45,7 +45,7 @@ Fakta dokumentasi Supabase (7 Dis 2026): port 25 dan 587 disekat untuk Edge Func
     - Status: "Kehadiran anda disahkan: n orang", atau "Kami maklum anda tidak dapat hadir".
     - Butiran majlis: Jumaat, 1 Januari 2027 / 16 Rejab 1448H, 2:00 petang – selesai, dan alamat penuh.
     - Butang Waze, Google Maps dan Tambah ke Google Calendar. Butang hanya untuk yang hadir.
-    - Salinan ucapan tetamu (jika ada).
+    - Salinan ucapan tetamu (jika ada), hanya untuk yang tidak hadir.
     - Warkah penghargaan, doa (Arab + maksud), dan tandatangan "Shah & Syaf".
     - Pautan kembali ke jemputan.
 - Anti-spam: maksimum 3 emel kepada alamat yang sama dalam 24 jam, dan maksimum 60 emel tetamu sejam. Jika had dilepasi, emel tetamu dilangkau tetapi pengantin tetap dimaklumkan. Kiraan dibuat dengan membaca jadual `rsvp` (service role, di server sahaja).

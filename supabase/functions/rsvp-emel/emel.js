@@ -177,7 +177,7 @@ export function binaEmelTetamu(r, pautanJemputan) {
       '</td></tr>';
   }
 
-  if (r.ucapan) {
+  if (!hadir && r.ucapan) {
     isi += tajukKecil('Ucapan anda') +
       '<tr><td style="padding:6px 32px;"><div style="border-left:3px solid ' + W.emas + ';padding:8px 14px;font-size:16px;font-style:italic;line-height:1.6;color:' + W.maroonGelap + ';white-space:pre-line;">' + esc(r.ucapan) + '</div></td></tr>';
   }
@@ -207,7 +207,7 @@ export function binaEmelTetamu(r, pautanJemputan) {
     MAJLIS.aturcara.forEach(([m, a]) => teks.push(m + '  ' + a));
     teks.push('', 'Waze: ' + MAJLIS.waze, 'Google Maps: ' + MAJLIS.maps, 'Tambah ke kalendar: ' + pautanKalendar(pautanJemputan));
   }
-  if (r.ucapan) teks.push('', 'Ucapan anda:', String(r.ucapan));
+  if (!hadir && r.ucapan) teks.push('', 'Ucapan anda:', String(r.ucapan));
   teks.push('', WARKAH.ayat, '', WARKAH.doa, WARKAH.maksud, '', WARKAH.tandatangan);
   if (pautanJemputan) teks.push('', 'Kad jemputan: ' + pautanJemputan);
 

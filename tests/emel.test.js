@@ -52,13 +52,22 @@ test('emel tetamu tidak hadir: status lain, tiada butang navigasi', () => {
   assert.match(html, /Jumaat, 1 Januari 2027/);
 });
 
-test('emel tetamu: ucapan dipaparkan hanya jika ada', () => {
-  assert.match(E.binaEmelTetamu(HADIR, PAUTAN).html, /Selamat pengantin baru!/);
+test('emel tetamu hadir: ucapan tidak dipaparkan', () => {
+  const { html, teks } = E.binaEmelTetamu(HADIR, PAUTAN);
+  for (const s of [html, teks]) {
+    assert.doesNotMatch(s, /Selamat pengantin baru!/);
+    assert.doesNotMatch(s, /Ucapan anda/);
+  }
+});
+
+test('emel tetamu tidak hadir: ucapan dipaparkan hanya jika ada', () => {
+  const { html, teks } = E.binaEmelTetamu({ ...TIDAK, ucapan: 'Maaf tak dapat datang, tahniah!' }, PAUTAN);
+  for (const s of [html, teks]) assert.match(s, /Maaf tak dapat datang, tahniah!/);
   assert.doesNotMatch(E.binaEmelTetamu(TIDAK, PAUTAN).html, /Ucapan anda/);
 });
 
 test('emel tetamu: teks tetamu di-escape dalam HTML', () => {
-  const jahat = { ...HADIR, nama: '<script>x</script>', ucapan: '<img src=x onerror=alert(1)> & "petik"' };
+  const jahat = { ...TIDAK, nama: '<script>x</script>', ucapan: '<img src=x onerror=alert(1)> & "petik"' };
   const { html } = E.binaEmelTetamu(jahat, PAUTAN);
   assert.doesNotMatch(html, /<script>/);
   assert.doesNotMatch(html, /<img src=x/);
