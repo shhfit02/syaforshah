@@ -1,0 +1,262 @@
+// Templat emel RSVP — fungsi tulen, tiada akses rangkaian.
+// Digunakan oleh index.ts (Supabase Edge Function) dan diuji dengan `node --test`.
+
+export const MAJLIS = {
+  tajuk: 'Walimatul Urus Shah & Syaf',
+  tarikh: 'Jumaat, 1 Januari 2027',
+  hijri: '16 Rejab 1448H',
+  masa: '2:00 petang – selesai',
+  alamat: 'Tiang Lampu 11, No 4, Kampung Parit Haji Salleh, 82100 Ayer Baloi, Pontian, Johor',
+  mulaIso: '2027-01-01T14:00:00+08:00',
+  tamatIso: '2027-01-01T18:00:00+08:00',
+  aturcara: [
+    ['2:00 ptg', 'Jamuan makan (hingga selesai)'],
+    ['3:00 ptg', 'Ketibaan pengantin'],
+  ],
+  waze: 'https://waze.com/ul?q=Kampung+Parit+Haji+Salleh,+82100+Ayer+Baloi,+Pontian,+Johor&navigate=yes',
+  maps: 'https://www.google.com/maps/search/?api=1&query=TL+11,+No+4,+Kampung+Parit+Haji+Salleh,+82100+Ayer+Baloi,+Pontian,+Johor',
+};
+
+export const WARKAH = {
+  ayat: 'Kehadiran dan doa restu anda amat bermakna buat kami. Semoga ikatan yang dimeterai ini diberkati Allah, dan semoga kita dapat bertemu dan meraikannya bersama.',
+  doa: 'بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+  maksud: '“Semoga Allah memberkati kamu berdua, melimpahkan keberkatan ke atas kamu, dan menghimpunkan kamu berdua dalam kebaikan.”',
+  tandatangan: 'Shah & Syaf',
+};
+
+export const HAD_SEHARI_SATU_ALAMAT = 3;
+export const HAD_SEJAM_SEMUA = 60;
+
+// Kiraan termasuk RSVP yang sedang diproses.
+export function bolehEmelTetamu(kiraanAlamat24j, kiraanSemua1j) {
+  return kiraanAlamat24j <= HAD_SEHARI_SATU_ALAMAT && kiraanSemua1j <= HAD_SEJAM_SEMUA;
+}
+
+const W = {
+  kertas: '#FAF3E8', kertasGelap: '#F1E4D0', maroon: '#6B1E2E', maroonGelap: '#4A1220',
+  maroonLembut: '#8E3B4A', emas: '#C5A27A', merahJambu: '#F5E3DE',
+};
+const SERIF = "Georgia, 'Times New Roman', serif";
+
+export function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function satuBaris(s) {
+  return String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function utcRingkas(iso) {
+  return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+export function pautanKalendar(pautanJemputan) {
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(MAJLIS.tajuk) +
+    '&dates=' + encodeURIComponent(utcRingkas(MAJLIS.mulaIso) + '/' + utcRingkas(MAJLIS.tamatIso)) +
+    '&details=' + encodeURIComponent('Majlis perkahwinan Mohamad Shah Fitri & Ayunie Syafiqah.' + (pautanJemputan ? ' ' + pautanJemputan : '')) +
+    '&location=' + encodeURIComponent(MAJLIS.alamat);
+}
+
+function masaMalaysia(iso) {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleString('ms-MY', {
+      timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit',
+    });
+  } catch (_) { return String(iso); }
+}
+
+/* ---------------- Blok HTML ---------------- */
+
+function bekas(isi, pratajuk) {
+  return '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="color-scheme" content="light"><title>' + esc(MAJLIS.tajuk) + '</title></head>' +
+    '<body style="margin:0;padding:0;background:' + W.kertasGelap + ';">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + esc(pratajuk) + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + W.kertasGelap + ';">' +
+    '<tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:' + W.kertas + ';border:1px solid ' + W.emas + ';border-radius:6px;font-family:' + SERIF + ';color:' + W.maroonGelap + ';">' +
+    isi +
+    '</table></td></tr></table></body></html>';
+}
+
+function kepala(pautanJemputan) {
+  const bunga = pautanJemputan
+    ? '<img src="' + esc(pautanJemputan.replace(/\/$/, '') + '/images/bunga-untaian.webp') + '" width="360" alt="" style="display:block;margin:0 auto 6px;width:100%;max-width:360px;height:auto;border:0;">'
+    : '';
+  return '<tr><td align="center" style="padding:28px 28px 8px;">' + bunga +
+    '<div style="font-size:15px;font-style:italic;letter-spacing:1px;color:' + W.maroonLembut + ';">Walimatul Urus</div>' +
+    '<div style="font-size:40px;font-style:italic;line-height:1.2;color:' + W.maroon + ';margin:4px 0 2px;">Shah &amp; Syaf</div>' +
+    '<div style="font-size:15px;color:' + W.maroonLembut + ';">' + esc(MAJLIS.tarikh) + '</div>' +
+    garisEmas() + '</td></tr>';
+}
+
+function garisEmas() {
+  return '<div style="width:96px;height:1px;background:' + W.emas + ';margin:18px auto 0;line-height:1px;font-size:1px;">&nbsp;</div>';
+}
+
+function perenggan(html, gaya) {
+  return '<tr><td style="padding:6px 32px;font-size:16px;line-height:1.65;' + (gaya || '') + '">' + html + '</td></tr>';
+}
+
+function tajukKecil(teks) {
+  return '<tr><td align="center" style="padding:22px 32px 6px;font-size:22px;font-style:italic;color:' + W.maroon + ';">' + esc(teks) + '</td></tr>';
+}
+
+function kadStatus(label, nilai, hadir) {
+  const latar = hadir ? W.maroon : W.merahJambu;
+  const warna = hadir ? W.kertas : W.maroon;
+  return '<tr><td style="padding:14px 32px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + latar + ';border-radius:6px;">' +
+    '<tr><td align="center" style="padding:16px;color:' + warna + ';font-family:' + SERIF + ';">' +
+    '<div style="font-size:13px;letter-spacing:1px;opacity:.85;">' + esc(label) + '</div>' +
+    '<div style="font-size:22px;margin-top:4px;">' + esc(nilai) + '</div>' +
+    '</td></tr></table></td></tr>';
+}
+
+function jadualButiran(baris) {
+  return '<tr><td style="padding:4px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+    baris.map(([k, v]) =>
+      '<tr><td valign="top" style="padding:8px 12px 8px 0;width:84px;font-size:14px;font-style:italic;color:' + W.maroonLembut + ';border-bottom:1px solid ' + W.kertasGelap + ';">' + esc(k) + '</td>' +
+      '<td valign="top" style="padding:8px 0;font-size:16px;line-height:1.5;border-bottom:1px solid ' + W.kertasGelap + ';">' + v + '</td></tr>'
+    ).join('') +
+    '</table></td></tr>';
+}
+
+function butang(teks, href, utama) {
+  const latar = utama ? W.maroon : W.kertas;
+  const warna = utama ? W.kertas : W.maroon;
+  return '<a href="' + esc(href) + '" target="_blank" style="display:inline-block;margin:4px;padding:11px 18px;border:1px solid ' + W.maroon + ';border-radius:999px;background:' + latar + ';color:' + warna + ';font-family:' + SERIF + ';font-size:15px;text-decoration:none;">' + esc(teks) + '</a>';
+}
+
+function blokWarkah() {
+  return tajukKecil('Warkah penghargaan') +
+    perenggan(esc(WARKAH.ayat), 'text-align:center;') +
+    '<tr><td align="center" dir="rtl" lang="ar" style="padding:16px 32px 4px;font-size:22px;line-height:1.8;color:' + W.maroon + ';font-family:\'Amiri\',\'Traditional Arabic\',serif;">' + esc(WARKAH.doa) + '</td></tr>' +
+    perenggan('<em>' + esc(WARKAH.maksud) + '</em>', 'text-align:center;font-size:15px;color:' + W.maroonLembut + ';') +
+    '<tr><td align="center" style="padding:14px 32px 4px;font-size:28px;font-style:italic;color:' + W.maroon + ';">' + esc(WARKAH.tandatangan) + '</td></tr>';
+}
+
+function kaki(teks) {
+  return '<tr><td align="center" style="padding:26px 32px 28px;font-size:12px;line-height:1.6;color:' + W.maroonLembut + ';">' +
+    garisEmas() + '<div style="margin-top:14px;">' + teks + '</div>' +
+    '<div style="margin-top:6px;letter-spacing:2px;">#SYAFORSHAH</div></td></tr>';
+}
+
+/* ---------------- Emel kepada tetamu ---------------- */
+
+export function binaEmelTetamu(r, pautanJemputan) {
+  const nama = satuBaris(r.nama);
+  const hadir = !!r.hadir;
+  const statusNilai = hadir ? r.bilangan + ' orang' : 'Tidak dapat hadir';
+  const pembuka = hadir
+    ? 'Terima kasih kerana mengesahkan kehadiran. RSVP anda telah kami terima dan kami tidak sabar untuk meraikan hari bahagia ini bersama anda.'
+    : 'Terima kasih kerana memaklumkan. RSVP anda telah kami terima. Walaupun anda tidak dapat hadir, doa restu anda tetap amat kami hargai.';
+
+  let isi = kepala(pautanJemputan) +
+    perenggan('Assalamualaikum <strong>' + esc(nama) + '</strong>,', 'padding-top:18px;') +
+    perenggan(esc(pembuka)) +
+    kadStatus(hadir ? 'Kehadiran disahkan' : 'Status RSVP', statusNilai, hadir) +
+    tajukKecil('Butiran majlis') +
+    jadualButiran([
+      ['Tarikh', esc(MAJLIS.tarikh) + '<br><span style="font-size:14px;font-style:italic;color:' + W.maroonLembut + ';">' + esc(MAJLIS.hijri) + '</span>'],
+      ['Masa', esc(MAJLIS.masa)],
+      ['Tempat', esc(MAJLIS.alamat)],
+    ]);
+
+  if (hadir) {
+    isi += tajukKecil('Aturcara') +
+      jadualButiran(MAJLIS.aturcara.map(([m, a]) => [m, esc(a)])) +
+      '<tr><td align="center" style="padding:18px 24px 4px;">' +
+      butang('Waze', MAJLIS.waze, true) + butang('Google Maps', MAJLIS.maps, true) +
+      '<br>' + butang('Tambah ke kalendar', pautanKalendar(pautanJemputan), false) +
+      '</td></tr>';
+  }
+
+  if (r.ucapan) {
+    isi += tajukKecil('Ucapan anda') +
+      '<tr><td style="padding:6px 32px;"><div style="border-left:3px solid ' + W.emas + ';padding:8px 14px;font-size:16px;font-style:italic;line-height:1.6;color:' + W.maroonGelap + ';white-space:pre-line;">' + esc(r.ucapan) + '</div></td></tr>';
+  }
+
+  isi += blokWarkah();
+
+  if (pautanJemputan) {
+    isi += '<tr><td align="center" style="padding:18px 24px 0;">' + butang('Buka kad jemputan', pautanJemputan, false) + '</td></tr>';
+  }
+
+  isi += kaki('Emel ini dihantar kerana RSVP dibuat atas nama ' + esc(nama) + ' di kad jemputan Shah &amp; Syaf. Jika bukan anda yang membuatnya, abaikan emel ini.');
+
+  const teks = [
+    'Assalamualaikum ' + nama + ',',
+    '',
+    pembuka,
+    '',
+    (hadir ? 'Kehadiran disahkan: ' : 'Status RSVP: ') + statusNilai,
+    '',
+    'BUTIRAN MAJLIS',
+    'Tarikh: ' + MAJLIS.tarikh + ' (' + MAJLIS.hijri + ')',
+    'Masa: ' + MAJLIS.masa,
+    'Tempat: ' + MAJLIS.alamat,
+  ];
+  if (hadir) {
+    teks.push('', 'ATURCARA');
+    MAJLIS.aturcara.forEach(([m, a]) => teks.push(m + '  ' + a));
+    teks.push('', 'Waze: ' + MAJLIS.waze, 'Google Maps: ' + MAJLIS.maps, 'Tambah ke kalendar: ' + pautanKalendar(pautanJemputan));
+  }
+  if (r.ucapan) teks.push('', 'Ucapan anda:', String(r.ucapan));
+  teks.push('', WARKAH.ayat, '', WARKAH.doa, WARKAH.maksud, '', WARKAH.tandatangan);
+  if (pautanJemputan) teks.push('', 'Kad jemputan: ' + pautanJemputan);
+
+  return {
+    subjek: 'RSVP diterima — ' + MAJLIS.tajuk,
+    html: bekas(isi, (hadir ? 'Kehadiran disahkan, ' + statusNilai : 'RSVP anda telah diterima') + ' — ' + MAJLIS.tarikh),
+    teks: teks.join('\n'),
+  };
+}
+
+/* ---------------- Notifikasi kepada pengantin ---------------- */
+
+export function binaEmelPengantin(r) {
+  const nama = satuBaris(r.nama);
+  const hadir = !!r.hadir;
+  const status = hadir ? 'Hadir (' + r.bilangan + ' orang)' : 'Tidak hadir';
+  const emel = r.emel ? satuBaris(r.emel) : '';
+  const masa = masaMalaysia(r.created_at);
+
+  const isi =
+    '<tr><td align="center" style="padding:28px 28px 4px;">' +
+    '<div style="font-size:15px;font-style:italic;color:' + W.maroonLembut + ';">Notifikasi RSVP</div>' +
+    '<div style="font-size:30px;font-style:italic;color:' + W.maroon + ';margin-top:4px;">RSVP baru</div>' +
+    garisEmas() + '</td></tr>' +
+    kadStatus(nama, status, hadir) +
+    jadualButiran([
+      ['Nama', esc(nama)],
+      ['Kehadiran', esc(hadir ? 'Hadir' : 'Tidak hadir')],
+      ['Bilangan', esc(String(hadir ? r.bilangan : 0))],
+      ['Emel', emel ? '<a href="mailto:' + esc(emel) + '" style="color:' + W.maroon + ';">' + esc(emel) + '</a>' : '<span style="color:' + W.maroonLembut + ';font-style:italic;">(tiada)</span>'],
+      ['Ucapan', r.ucapan ? '<span style="white-space:pre-line;">' + esc(r.ucapan) + '</span>' : '<span style="color:' + W.maroonLembut + ';font-style:italic;">(tiada)</span>'],
+      ['Masa', esc(masa)],
+    ]) +
+    kaki('Senarai penuh ada di Supabase → Table Editor → rsvp.' + (emel ? ' Tekan Reply untuk membalas terus kepada tetamu.' : ''));
+
+  const teks = [
+    'RSVP baru',
+    '',
+    'Nama: ' + nama,
+    'Kehadiran: ' + (hadir ? 'Hadir' : 'Tidak hadir'),
+    'Bilangan: ' + (hadir ? r.bilangan : 0),
+    'Emel: ' + (emel || '(tiada)'),
+    'Ucapan: ' + (r.ucapan ? String(r.ucapan) : '(tiada)'),
+    'Masa: ' + masa,
+  ].join('\n');
+
+  return {
+    subjek: 'RSVP baru: ' + nama + ' — ' + status,
+    html: bekas(isi, nama + ' — ' + status),
+    teks,
+  };
+}
