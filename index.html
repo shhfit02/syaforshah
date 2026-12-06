@@ -349,21 +349,22 @@
     <!-- SALAM KAUT -->
     <section id="salam-kaut" class="bahagian salam-kaut" aria-labelledby="tajuk-salam">
       <h2 id="tajuk-salam" class="tajuk">Salam kaut</h2>
-      <p class="kecil">Kehadiran dan doa anda sudah cukup bermakna. Bagi yang ingin menghulurkan sumbangan, boleh imbas kod QR atau buat pindahan ke akaun di bawah.</p>
+      <p class="kecil">Kehadiran dan doa anda sudah cukup bermakna. Bagi yang ingin menghulurkan sumbangan, boleh imbas kod QR DuitNow di bawah.</p>
       <figure id="qr-bingkai" class="qr-bingkai">
-        <!-- TUKAR: letak gambar QR DuitNow anda di images/qr-duitnow.png -->
         <img id="qr-gambar" src="images/qr-duitnow.png" alt="Kod QR DuitNow untuk salam kaut" width="220" height="220">
         <figcaption>Imbas dengan aplikasi bank atau e-dompet</figcaption>
       </figure>
-      <!-- TUKAR: butiran akaun bank -->
       <dl class="akaun">
-        <div><dt>Bank</dt><dd>Maybank</dd></div>
+        <div><dt>Bank</dt><dd>RHB</dd></div>
         <div><dt>Nama pemilik</dt><dd>Ayunie Syafiqah binti Abdul Ajis</dd></div>
-        <div><dt>No. akaun</dt><dd>1234 5678 9012</dd></div>
+        <!-- TUKAR: untuk papar nombor akaun, buang tanda komen pada baris di bawah dan isi nombor sebenar
+        <div><dt>No. akaun</dt><dd>0000 0000 0000</dd></div>
+        -->
       </dl>
-      <!-- TUKAR: data-salin = nombor akaun tanpa ruang -->
-      <button id="btn-salin" class="btn btn-garis" type="button" data-salin="123456789012">Salin nombor akaun</button>
+      <!-- TUKAR: untuk butang salin, buang tanda komen dan isi data-salin (nombor akaun tanpa ruang)
+      <button id="btn-salin" class="btn btn-garis" type="button" data-salin="000000000000">Salin nombor akaun</button>
       <p id="salin-status" class="kecil salin-status" role="status" aria-live="polite"></p>
+      -->
     </section>
 
     <!-- SENARAI HADIAH (diurus di Supabase → Table Editor → hadiah) -->

@@ -263,7 +263,7 @@
     ta.remove();
     return ok;
   }
-  btnSalin.addEventListener('click', function () {
+  if (btnSalin) btnSalin.addEventListener('click', function () {
     var teks = btnSalin.dataset.salin;
     var selesai = function (ok) {
       salinStatus.textContent = ok ? 'Nombor akaun disalin.' : 'Tidak dapat menyalin. Sila salin nombor secara manual.';
