@@ -33,6 +33,14 @@ test('emel tetamu hadir: butang Waze, Google Maps dan kalendar', () => {
   assert.match(html, /20270101T060000Z%2F20270101T100000Z/);
 });
 
+test('emel tetamu hadir: Waze & Google Maps guna koordinat tepat majlis', () => {
+  const { html, teks } = E.binaEmelTetamu(HADIR, PAUTAN);
+  for (const s of [html, teks]) {
+    assert.match(s, /https:\/\/waze\.com\/ul\?ll=1\.644273,103\.302562&(amp;)?navigate=yes/);
+    assert.match(s, /https:\/\/www\.google\.com\/maps\/search\/\?api=1&(amp;)?query=1\.644273,103\.302562/);
+  }
+});
+
 test('emel tetamu: warkah, doa dan tandatangan', () => {
   for (const r of [HADIR, TIDAK]) {
     const { html, teks } = E.binaEmelTetamu(r, PAUTAN);

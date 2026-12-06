@@ -13,8 +13,8 @@ export const MAJLIS = {
     ['2:00 ptg', 'Jamuan makan (hingga selesai)'],
     ['3:00 ptg', 'Ketibaan pengantin'],
   ],
-  waze: 'https://waze.com/ul?q=Kampung+Parit+Haji+Salleh,+82100+Ayer+Baloi,+Pontian,+Johor&navigate=yes',
-  maps: 'https://www.google.com/maps/search/?api=1&query=TL+11,+No+4,+Kampung+Parit+Haji+Salleh,+82100+Ayer+Baloi,+Pontian,+Johor',
+  waze: 'https://waze.com/ul?ll=1.644273,103.302562&navigate=yes',
+  maps: 'https://www.google.com/maps/search/?api=1&query=1.644273,103.302562',
 };
 
 export const WARKAH = {
